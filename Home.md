@@ -1,6 +1,6 @@
 ##  NGSPipes DSL
 
-The NGSPipes DSL is a domain specific language for describing pipelines. The syntax is described following a EBNF notation alike. As a programming language, it has some primitive building blocks for the description of data and the processes or transformations applied to them. These primitives are defined by syntactic and semantic rules which describe their structure and meaning respectively. The primitives and the full syntax will be presented in Sections [1](#head1) and [2](#head2), respectively. For further explained the expressiveness of each primitive, we incrementally introduce an example in Section [1](#head1). The full example can be seen in Section[3](#head3).
+The NGSPipes DSL is a domain specific language for describing pipelines. The syntax is described following a EBNF notation alike. As a programming language, it has some primitive building blocks for the description of data and the processes or transformations applied to them. These primitives are defined by syntactic and semantic rules which describe their structure and meaning respectively. The primitives and the full syntax will be presented in Sections [1](#head1) and [2](#head2), respectively. For further explained the expressiveness of each primitive, we incrementally introduce an example in Section [1](#head1). The full example can be seen in Section [3](#head3).
 
 ###<a name="head1"></a>1. Primitives
 
@@ -140,3 +140,50 @@ For executing each command, it is necessary to identify its name, which is uniqu
 ``WS : [ \t\r\n]+ -> skip`` ;
 
 ###<a name="head3"></a>3. Example
+
+```javascript
+Pipeline "Github" "https://github.com/ngspipes/Repository" {
+  tool "Trimmomatic" "Docker" {
+    command "trimmomatic" {
+      argument "mode" "SE"
+      argument "quality" "-phred33"
+      argument "inputFile" "ERR406040.fastq"
+      argument "outputFile" "ERR406040.filtered.fastq"
+      argument "fastaWithAdaptersEtc" "adapters/TruSeq3-SE.fa"
+      argument "seed mismatches" "2"
+      argument "palindrome clip threshold" "30"
+      argument "simple clip threshold" "10"
+      argument "windowSize" "4"
+      argument "requiredQuality" "15"
+      argument "leading quality" "3"
+      argument "trailing quality" "3"
+      argument "minlen length" "36"
+    }
+ }
+  tool "Velvet" "Docker" {
+    command "velveth" {
+      argument "output_directory" "velvetdir"
+      argument "hash_length" "21"
+      argument "file_format" "-fastq"
+      chain "filename" "outputFile"
+    }
+    command "velvetg" {
+      argument "output_directory" "velvetdir"
+      argument "-cov_cutoff" "5"
+    }
+  }
+  tool "Blast" "Docker" {
+    command "makeblastdb" {
+      argument "-dbtype" "prot"
+      argument "-out" "allrefs"
+      argument "-title" "allrefs"
+      argument "-in" "allrefs.fna.pro"
+    }
+    command "blastx" {
+      chain "-db" "-out"
+      chain "-query" "Velvet" "velvetg" "contigs_fa"
+      argument "-out" "blast.out"
+    }
+  }
+}
+```
