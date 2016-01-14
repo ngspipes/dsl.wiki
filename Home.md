@@ -111,8 +111,12 @@ toolPos: Digit ;
 commandPos : Digit ;
 String : ’"’ (ESC | ~["\\])* '"' ;
 Digit : [0-9]+ ;
-fragment ESC : '\\' (["\\ /bfnrt] | UNICODE);
-fragment UNICODE : 'u' HEX HEX HEX HEX; 
-fragment HEX : [0-9a-fA-F] ;
-WS : [ \t\r\n]+ -> skip ;
 ```
+``fragment ESC : '\\' (["\\/bfnrt] | UNICODE) ``;
+
+``fragment UNICODE : 'u' HEX HEX HEX HEX``; 
+
+``fragment HEX : [0-9a-fA-F]``;
+
+``WS : [ \t\r\n]+ -> skip`` ;
+
