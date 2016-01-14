@@ -99,8 +99,8 @@ where `(command)+` represents that there may exist set of commands within the to
 pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’ ;
 tool: 'tool' toolName configurationName '{' (command)+ '}' ;
 
-repositoryType : String ;``
-repositoryLocation : String ;``
+repositoryType : String ;
+repositoryLocation : String ;
 toolName : String ;
 configuration : String ;
 commandName : String ;
