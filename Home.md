@@ -95,26 +95,40 @@ where `(command)+` represents that there may exist set of commands within the to
 
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
 
-```json
-pipeline: 'Pipeline' repositoryType repositoryLocation '{' (tool)+ '}' ;
-tool: 'tool' toolName configurationName '{' (command)+ '}' ;
-command : 'command' commandName '{' (argument | chain)+ '}' ;
-argument : 'argument' argumentName argumentValue ;
-chain : 'chain' argumentName ( ( toolName )? commandName)? outputName ;
+``pipeline: 'Pipeline' repositoryType repositoryLocation '{' (tool)+ '}' `` ;
 
-repositoryType : String ;
-repositoryLocation : String ;
-toolName : String ;
-configurationName : String ;
-commandName : String ;
-argumentName : String ;
-argumentValue : String ;
-outputName : String ;
-toolPos: Digit ;
-commandPos : Digit ;
-String : ’"’ (ESC | ~["\\])* '"' ;
-Digit : [0-9]+ ;
-```
+``tool: 'tool' toolName configurationName '{' (command)+ '}' ``;
+
+``command : 'command' commandName '{' (argument | chain)+ '}' ``;
+
+``argument : 'argument' argumentName argumentValue ``;
+
+``chain : 'chain' argumentName ( ( toolName )? commandName)? outputName ``;
+
+``repositoryType : String ``;
+
+``repositoryLocation : String ``;
+
+``toolName : String ``;
+
+``configurationName : String ``;
+
+``commandName : String ``;
+
+``argumentName : String ``;
+
+``argumentValue : String ``;
+
+``outputName : String ``;
+
+``toolPos: Digit ``;
+
+``commandPos : Digit ``;
+
+``String : ’"’ (ESC | ~["\\])* '"' ``;
+
+``Digit : [0-9]+ ``;
+
 ``fragment ESC : '\\' (["\\/bfnrt] | UNICODE) ``;
 
 ``fragment UNICODE : 'u' HEX HEX HEX HEX``; 
