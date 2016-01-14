@@ -91,6 +91,8 @@ Therefore, the tools specification must follow the grammar:
 
 where `(command)+` represents that there may exist set of commands within the tool that should be executed within a pipeline.
 
+For executing each command, it is necessary to identify its name, which is unique in the tool context and to set the values for each required parameters (optional parameters may not be specified). We refer the command parameters in NGSPipes language as  _arguments_, since we only specify in the pipeline the parameters which we have values to set. For instance, in the previous pipeline example, the argument `filename` of the command `velveth` has as value `-fastq`, _i.e._, the input file for this command has a FASTQ format.
+
 
 
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
