@@ -7,9 +7,8 @@ The NGSPipes DSL is a domain specific language for describing pipelines. The syn
 The primitives of NGSPipes DSL are  `Pipeline`, `tool`, `command`, `argument` and `chain`. Since a `Pipeline` is composed by the execution of one or more tools, it must be defined the tools repository, i.e., all the information necessary with respect to the available tools. To define this repository in the pipeline it is necessary to identify not only where it is stored, but also the type of storage (localy ou remotely, like github) to know how to process that information.
 As an example, consider the following part of a pipeline specification:
 
-```javascript
-****Pipeline "Github" "https://github.com/ngspipes/tools"{ 
-```
+
+****Pipeline ```javascript "Github" "https://github.com/ngspipes/tools"{ ```
 In this case, "Github" is the repository type and "https://github.com/ngspipes/tools" is the location of the tool repository.
 The case of being a local repository is very similar. For instance,
 
