@@ -96,11 +96,11 @@ where `(command)+` represents that there may exist set of commands within the to
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
 
 ```json
-pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’ ;
+pipeline: 'Pipeline' repositoryType repositoryLocation '{' (tool)+ '}' ;
 tool: 'tool' toolName configurationName '{' (command)+ '}' ;
-command : ’command’ commandName ’{’ (argument | chain)+ ’}’ ;
-argument : ’argument’ argumentName argumentValue ;
-chain : ’chain’ argumentName ( ( toolName )? commandName)? outputName ;
+command : 'command' commandName '{' (argument | chain)+ '}' ;
+argument : 'argument' argumentName argumentValue ;
+chain : 'chain' argumentName ( ( toolName )? commandName)? outputName ;
 
 repositoryType : String ;
 repositoryLocation : String ;
