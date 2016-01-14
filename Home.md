@@ -8,7 +8,7 @@ The primitives of NGSPipes DSL are  `Pipeline`, `tool`, `command`, `argument` an
 As an example, consider the following part of a pipeline specification:
 
 ```javascript
-Pipeline "Github" "https://github.com/ngspipes/tools"{ 
+<span style="color:red"Pipeline>/span> "Github" "https://github.com/ngspipes/tools"{ 
 ```
 In this case, "Github" is the repository type and "https://github.com/ngspipes/tools" is the location of the tool repository.
 The case of being a local repository is very similar. For instance,
