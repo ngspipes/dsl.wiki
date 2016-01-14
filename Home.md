@@ -85,7 +85,11 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
 ```
 In this example, the pipeline will execute two commands of the Velvet tool, namely `velveth`and `velvetg`.
 
+Therefore, the tools specification must follow the grammar:
 
+``tool: 'tool' toolName configurationName '{' (command)+ '}' ``
+where `(command)+` represents that there may exist set of commands within the tool that should be executed within a pipeline.
 
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
-
+``pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’`` ;
+``tool: 'tool' toolName configurationName '{' (command)+ '}' ``;
