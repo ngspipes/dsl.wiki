@@ -1,6 +1,6 @@
 ##  NGSPipes DSL
 
-The NGSPipes DSL is a domain specific language for describing pipelines. The syntax is described following a EBNF notation alike. As a programming language, it has some primitive building blocks for the description of data and the processes or transformations applied to them. These primitives are defined by syntactic and semantic rules which describe their structure and meaning respectively. The primitives and the full syntax will be presented in Sections [1](#head1) and [2](#head2), respectively.
+The NGSPipes DSL is a domain specific language for describing pipelines. The syntax is described following a EBNF notation alike. As a programming language, it has some primitive building blocks for the description of data and the processes or transformations applied to them. These primitives are defined by syntactic and semantic rules which describe their structure and meaning respectively. The primitives and the full syntax will be presented in Sections [1](#head1) and [2](#head2), respectively. For further explained the expressiveness of each primitive, we incrementally introduce an example in Section [1](#head1). The full example can be seen in Section[3](#head3).
 
 ###<a name="head1"></a>1. Primitives
 
@@ -139,3 +139,4 @@ For executing each command, it is necessary to identify its name, which is uniqu
 
 ``WS : [ \t\r\n]+ -> skip`` ;
 
+###<a name="head3"></a>3. Example
