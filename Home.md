@@ -98,11 +98,14 @@ where `(command)+` represents that there may exist set of commands within the to
 ```javascript
 pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’ ;
 tool: 'tool' toolName configurationName '{' (command)+ '}' ;
+command : ’command’ commandName ’{’ (argument | chain)+ ’}’ ;
+argument : ’argument’ argumentName argumentValue ;
+chain : ’chain’ argumentName ( ( toolName )? commandName)? outputName ;
 
 repositoryType : String ;
 repositoryLocation : String ;
 toolName : String ;
-configuration : String ;
+configurationName : String ;
 commandName : String ;
 argumentName : String ;
 argumentValue : String ;
