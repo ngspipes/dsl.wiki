@@ -10,7 +10,7 @@ As an example, consider the following part of a pipeline specification:
 ```javascript
 Pipeline "Github" "https://github.com/ngspipes/tools"{ 
 ```
-In this case, "Github" is the repository type and "https://github.com/ngspipes/tools" is ht location of the tool repository.
+In this case, "Github" is the repository type and "https://github.com/ngspipes/tools" is the location of the tool repository.
 The case of being a local repository is very similar. For instance,
 
 ```
@@ -21,8 +21,69 @@ Formally,  the pipeline must follow the following grammar:
 
 ``pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’ ;``
 
-where (tool)+ represents that a pipeline is composed by the execution of one or more tools (notice that, as will be further explained, the tool execution may include the execution of one or more commands included on the tool).
+where `(tool)+` represents that a pipeline is composed by the execution of one or more tools (notice that, as will be further explained, the tool execution may include the execution of one or more commands included on the tool).
 
+Each tool is specified in the pipeline by its name, its configuration and by the set of commands within the tool that will be executed within this pipeline. For instance, in the next example the pipeline is composed only by one tool, which only includes a command.
+
+```javascript
+Pipeline "Github" "https://github.com/ngspipes/tools" {
+  tool "Trimmomatic" "Docker" {
+    command "trimmomatic" {
+      argument "mode" "SE"
+      argument "quality" "-phred33"
+      argument "inputFile" "ERR406040.fastq"
+      argument "outputFile" "ERR406040.filtered.fastq"
+      argument "fastaWithAdaptersEtc" "adapters/TruSeq3-SE.fa"
+      argument "seed mismatches" "2"
+      argument "palindrome clip threshold" "30"
+      argument "simple clip threshold" "10"
+      argument "windowSize" "4"
+      argument "requiredQuality" "15"
+      argument "leading quality" "3"
+      argument "trailing quality" "3"
+      argument "minlen length" "36"
+    }
+   }
+  }
+```
+This tool configuration is "Docker", _i.e._, it must exist in the tool repository "https://github.com/ngspipes/tools", within the tool information "https://github.com/ngspipes/tools/tree/master/Trimmomatic" (notice that this repository structure is directory based, as explained in https://github.com/ngspipes/tools/wiki) a configuration JSON file with a JSON object with the property `name` set as "Docker". In this case, this JSON file is https://github.com/ngspipes/tools/blob/master/Trimmomatic/DockerConfig.json.
+With this information together with the repository information, the environment for executing the Trimmomatic command is specified.
+
+As mentioned before, there may exist set of commands within the tool that should be executed within a pipeline. For instance, consider this following example:
+
+```javascript
+Pipeline "Github" "https://github.com/ngspipes/Repository" {
+  tool "Trimmomatic" "Docker" {
+    command "trimmomatic" {
+      argument "mode" "SE"
+      argument "quality" "-phred33"
+      argument "inputFile" "ERR406040.fastq"
+      argument "outputFile" "ERR406040.filtered.fastq"
+      argument "fastaWithAdaptersEtc" "adapters/TruSeq3-SE.fa"
+      argument "seed mismatches" "2"
+      argument "palindrome clip threshold" "30"
+      argument "simple clip threshold" "10"
+      argument "windowSize" "4"
+      argument "requiredQuality" "15"
+      argument "leading quality" "3"
+      argument "trailing quality" "3"
+      argument "minlen length" "36"
+    }
+ }
+  tool "Velvet" "Docker" {
+    command "velveth" {
+      argument "output_directory" "velvetdir"
+      argument "hash_length" "21"
+      argument "file_format" "-fastq"
+      chain "filename" "outputFile"
+    }
+    command "velvetg" {
+      argument "output_directory" "velvetdir"
+      argument "-cov_cutoff" "5"
+    }
+  }
+```
+In this example, the pipeline will execute two commands of the Velvet tool, namely `velveth`and `velvetg`.
 
 
 
