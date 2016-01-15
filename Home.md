@@ -91,11 +91,72 @@ Therefore, the tools specification must follow the grammar:
 
 where `(command)+` represents that there may exist set of commands within the tool that should be executed within a pipeline.
 
-For executing each command, it is necessary to identify its name, which is unique in the tool context and to set the values for each required parameters (optional parameters may not be specified). We refer the command parameters in NGSPipes language as  _arguments_, since we only specify in the pipeline the parameters which we have values to set. For instance, in the previous pipeline example, the argument `filename` of the command `velveth` has as value `-fastq`, _i.e._, the input file for this command has a FASTQ format.
+For executing each command, it is necessary to identify its name, which is unique in the tool context and to set the values for each required parameters (optional parameters may not be specified). We refer the command parameters in NGSPipes language as  _arguments_, since we only specify in the pipeline the parameters which we have values to set. For instance,
+in the previous pipeline example, the argument `filename` of the command `velveth` has as value `-fastq`, _i.e._, the input file for this command has a FASTQ format.
 
+Thus, the command specification must follow the grammar:
 
 
 ``command : 'command' commandName '{' (argument | chain)+ '}' ``;
+
+where `(argument | chain)+`
+
+represents that there may a list of arguments within theese command as well as a list of chains. Chain is also a primitive in NGSPipes. This primitive allows to set an argument of a command with the produced output of other command.
+Sometimes the produced output is returned as files with names given internally by the command. Others, the output files name are given explicitly as an argument to the command.
+In both situations, it is common that other commands use these output files for keep processing the pipeline. For instance,
+consider the following example:
+
+```javascript
+Pipeline "Github" "https://github.com/ngspipes/Repository" {
+  tool "Trimmomatic" "Docker" {
+    command "trimmomatic" {
+      argument "mode" "SE"
+      argument "quality" "-phred33"
+      argument "inputFile" "ERR406040.fastq"
+      argument "outputFile" "ERR406040.filtered.fastq"
+      argument "fastaWithAdaptersEtc" "adapters/TruSeq3-SE.fa"
+      argument "seed mismatches" "2"
+      argument "palindrome clip threshold" "30"
+      argument "simple clip threshold" "10"
+      argument "windowSize" "4"
+      argument "requiredQuality" "15"
+      argument "leading quality" "3"
+      argument "trailing quality" "3"
+      argument "minlen length" "36"
+    }
+ }
+  tool "Velvet" "Docker" {
+    command "velveth" {
+      argument "output_directory" "velvetdir"
+      argument "hash_length" "21"
+      argument "file_format" "-fastq"
+      chain "filename" "outputFile"
+    }
+    command "velvetg" {
+      argument "output_directory" "velvetdir"
+      argument "-cov_cutoff" "5"
+    }
+  }
+  tool "Blast" "Docker" {
+    command "makeblastdb" {
+      argument "-dbtype" "prot"
+      argument "-out" "allrefs"
+      argument "-title" "allrefs"
+      argument "-in" "allrefs.fna.pro"
+    }
+    command "blastx" {
+      chain "-db" "-out"
+      chain "-query" "Velvet" "velvetg" "contigs_fa"
+      argument "-out" "blast.out"
+    }
+  }
+}
+```
+
+As it can be seen in these example, in command `blastx`, the argument `query` receives as value the file ``contigs$\_$fa'', which is an output of the command \verb+velvetg+ of the tool \verb+velvet+ (notice that in this case, the name of the file is given internally by the command). 
+
+The primitive `chain` has a simplified version, which can be used when the output is from a the previous command. In this case, we only specify the name of the output file to chain with the given argument. As an example, we can see the argument `filename` of the `velveth` command chained with the output file, named as `outputFile`, of the  command `trimmomatic`.
+
 
 
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
