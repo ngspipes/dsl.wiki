@@ -2,9 +2,32 @@
 
 The NGSPipes DSL is a domain specific language for describing pipelines. The syntax is described following a EBNF notation alike. As a programming language, it has some primitive building blocks for the description of data and the processes or transformations applied to them. These primitives are defined by syntactic and semantic rules which describe their structure and meaning respectively. The primitives and the full syntax will be presented in Sections [1](#head1) and [2](#head2), respectively. For further explained the expressiveness of each primitive, we incrementally introduce an example in Section [1](#head1). The full example can be seen in Section [3](#head3).
 
+
+###Index
+1. [Primitives](#head1)
+
+  2.1. [Pipeline] (#head11)
+
+  2.2. [tool] (#head12)
+
+  2.3. [command] (#head13)
+
+  2.4. [argument](#head14)
+
+  2.5. [chain](#head15)
+
+2. [Grammar Syntax](#head2)
+
+3. [Full example](#head3)
+
+
 ###<a name="head1"></a>1. Primitives
 
-The primitives of NGSPipes DSL are  `Pipeline`, `tool`, `command`, `argument` and `chain`. Since a `Pipeline` is composed by the execution of one or more tools, it must be defined the tools repository, i.e., all the information necessary with respect to the available tools. To define this repository in the pipeline it is necessary to identify not only where it is stored, but also the type of storage (localy ou remotely, like github) to know how to process that information.
+The primitives of NGSPipes DSL are  `Pipeline`, `tool`, `command`, `argument` and `chain`. In the folowing subsections it will be introduced the purpose of this primitives, ilustrating with some examples.
+
+###  <a name="head11"></a>1.1. `Pipeline`
+
+Since a `Pipeline` is composed by the execution of one or more tools, it must be defined the tools repository, i.e., all the information necessary with respect to the available tools. To define this repository in the pipeline it is necessary to identify not only where it is stored, but also the type of storage (localy ou remotely, like github) to know how to process that information.
 As an example, consider the following part of a pipeline specification:
 
  ```javascript  
@@ -22,6 +45,8 @@ Formally,  the pipeline must follow the following grammar:
 ``pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’ ;``
 
 where `(tool)+` represents that a pipeline is composed by the execution of one or more tools (notice that, as will be further explained, the tool execution may include the execution of one or more commands included on the tool).
+
+###  <a name="head12"></a>1.2. `tool`
 
 Each tool is specified in the pipeline by its name, its configuration and by the set of commands within the tool that will be executed within this pipeline. For instance, in the next example the pipeline is composed only by one tool, which only includes a command.
 
@@ -49,7 +74,9 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
 This tool configuration is "Docker", _i.e._, it must exist in the tool repository "https://github.com/ngspipes/tools", within the tool information "https://github.com/ngspipes/tools/tree/master/Trimmomatic" (notice that this repository structure is directory based, as explained in https://github.com/ngspipes/tools/wiki) a configuration JSON file with a JSON object with the property `name` set as "Docker". In this case, this JSON file is https://github.com/ngspipes/tools/blob/master/Trimmomatic/DockerConfig.json.
 With this information together with the repository information, the environment for executing the Trimmomatic command is specified.
 
-As mentioned before, there may exist set of commands within the tool that should be executed within a pipeline. For instance, consider this following example:
+###  <a name="head13"></a>1.3. `command`
+
+As mentioned before, there may exist a set of commands within the tool that should be executed within a pipeline. For instance, consider this following example:
 
 ```javascript
 Pipeline "Github" "https://github.com/ngspipes/Repository" {
@@ -101,7 +128,14 @@ Thus, the command specification must follow the grammar:
 
 where `(argument | chain)+`
 
-represents that there may a list of arguments within theese command as well as a list of chains. Chain is also a primitive in NGSPipes. This primitive allows to set an argument of a command with the produced output of other command.
+represents that there may a list of arguments within theese command as well as a list of chains. Chain is also a primitive in NGSPipes, as we will further explain in the subsection [1.5](#head15).
+
+
+###  <a name="head14"></a>1.4. `argument`
+
+###  <a name="head15"></a>1.5. `chain`
+
+ The primitive `chain` allows to set an argument of a command with the produced output of other command.
 Sometimes the produced output is returned as files with names given internally by the command. Others, the output files name are given explicitly as an argument to the command.
 In both situations, it is common that other commands use these output files for keep processing the pipeline. For instance,
 consider the following example:
@@ -153,11 +187,15 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
 }
 ```
 
-As it can be seen in these example, in command `blastx`, the argument `query` receives as value the file ``contigs$\_$fa'', which is an output of the command \verb+velvetg+ of the tool \verb+velvet+ (notice that in this case, the name of the file is given internally by the command). 
+As it can be seen in these example, in command `blastx`, the argument `query` receives as value the file ``contigs_fa'', which is an output of the command \verb+velvetg+ of the tool `velvet` (notice that in this case, the name of the file is given internally by the command). 
 
-The primitive `chain` has a simplified version, which can be used when the output is from a the previous command. In this case, we only specify the name of the output file to chain with the given argument. As an example, we can see the argument `filename` of the `velveth` command chained with the output file, named as `outputFile`, of the  command `trimmomatic`.
+The primitive `chain` has a simplified version, which can be used when the output is from a the previous command in the pipeline specification. In this case, we only specify the name of the output file to chain with the given argument. As an example, we can see the argument `filename` of the `velveth` command chained with the output file, named as `outputFile`, of the  command `trimmomatic`. 
 
+A last version of the primitive `chain` is when the name of the tool can be omitted, but it is necessary to specify the name of the command, of the argument and of the output. This apply to cases where the chain occurs between to commands of the same tool.
 
+Thus, the chain specification must follow the grammar:
+
+``chain : 'chain' argumentName ( ( toolName )? commandName)? outputName ``;
 
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
 
