@@ -95,6 +95,9 @@ For executing each command, it is necessary to identify its name, which is uniqu
 
 
 
+``command : 'command' commandName '{' (argument | chain)+ '}' ``;
+
+
 ###<a name="head2"></a>2. Full NGSPipes DSL syntax
 
 ``pipeline: 'Pipeline' repositoryType repositoryLocation '{' (tool)+ '}' `` ;
