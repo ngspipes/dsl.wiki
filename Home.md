@@ -39,12 +39,12 @@ The case of being a local repository is very similar. For instance,
 ```
 Pipeline "Local" "E:\ngspipes" {
 ```
-In the previous example, the tool repository in on the directory named as "ngspipes", included on the drive "E:".
+In the previous example, the tool repository is on the directory named as "ngspipes", found at drive "E:".
 Formally,  the pipeline must follow the following grammar:
 
 ``pipeline: ’Pipeline’ repositoryType repositoryLocation ’{’ (tool)+ ’}’ ;``
 
-where `(tool)+` represents that a pipeline is composed by the execution of one or more tools (notice that, as will be further explained, the tool execution may include the execution of one or more commands included on the tool).
+where `(tool)+` represents that a pipeline is composed by the execution of one or more tools (notice that, as will be further explained, the tool execution may include the execution of one or more commands).
 
 ###  <a name="head12"></a>1.2. `tool`
 
@@ -71,7 +71,7 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
    }
   }
 ```
-This tool configuration is "Docker", _i.e._, it must exist in the tool repository "https://github.com/ngspipes/tools", within the tool information "https://github.com/ngspipes/tools/tree/master/Trimmomatic" (notice that this repository structure is directory based, as explained in https://github.com/ngspipes/tools/wiki) a configuration JSON file with a JSON object with the property `name` set as "Docker". In this case, this JSON file is https://github.com/ngspipes/tools/blob/master/Trimmomatic/DockerConfig.json.
+This tool configuration is "Docker", _i.e._, it must exist in the tool repository "https://github.com/ngspipes/tools", within the tool information "https://github.com/ngspipes/tools/tree/master/Trimmomatic" (notice that this repository structure is directory based, as explained in https://github.com/ngspipes/tools/wiki), a configuration file with a JSON object with the property `name` set as "Docker". In this case, this JSON file is https://github.com/ngspipes/tools/blob/master/Trimmomatic/DockerConfig.json.
 With this information together with the repository information, the environment for executing the Trimmomatic command is specified.
 
 ###  <a name="head13"></a>1.3. `command`
@@ -96,7 +96,7 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
       argument "trailing quality" "3"
       argument "minlen length" "36"
     }
- }
+  }
   tool "Velvet" "Docker" {
     command "velveth" {
       argument "output_directory" "velvetdir"
@@ -110,33 +110,33 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
     }
   }
 ```
-In this example, the pipeline will execute two commands of the Velvet tool, namely `velveth`and `velvetg`.
+In this example, the pipeline will run two tools, where the second one executes two commands of the Velvet tool, namely `velveth`and `velvetg`.
 
 Therefore, the tools specification must follow the grammar:
 
 ``tool: 'tool' toolName configurationName '{' (command)+ '}' ``
 
-where `(command)+` represents that there may exist set of commands within the tool that should be executed within a pipeline.
+where `(command)+` represents that there may exist set of commands with at least a command, within the tool that should be executed within a pipeline.
 
 For executing each command, it is necessary to identify its name, which is unique in the tool context and to set the values for each required parameters (optional parameters may not be specified). We refer the command parameters in NGSPipes language as  _arguments_, since we only specify in the pipeline the parameters which we have values to set. For instance,
 in the previous pipeline example, the argument `filename` of the command `velveth` has as value `-fastq`, _i.e._, the input file for this command has a FASTQ format.
 
 Thus, the command specification must follow the grammar:
 
-
 ``command : 'command' commandName '{' (argument | chain)+ '}' ``;
 
 where `(argument | chain)+`
 
-represents that there may a list of arguments within theese command as well as a list of chains. Chain is also a primitive in NGSPipes, as we will further explain in the subsection [1.5](#head15).
-
+represents that there may exist a list of arguments within this command as well as a list of chains. Chain is also a primitive in NGSPipes, as we will further explain in the subsection [1.5](#head15).
 
 ###  <a name="head14"></a>1.4. `argument`
+
+TBD
 
 ###  <a name="head15"></a>1.5. `chain`
 
  The primitive `chain` allows to set an argument of a command with the produced output of other command.
-Sometimes the produced output is returned as files with names given internally by the command. Others, the output files name are given explicitly as an argument to the command.
+Sometimes the produced output is returned as files with names given internally by the command. Alternatively the output files name may be given explicitly as an argument to the command.
 In both situations, it is common that other commands use these output files for keep processing the pipeline. For instance,
 consider the following example:
 
