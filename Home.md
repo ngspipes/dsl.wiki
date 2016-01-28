@@ -48,11 +48,11 @@ where `(tool)+` represents that a pipeline is composed by the execution of one o
 
 ###  <a name="head12"></a>1.2. `tool`
 
-Each tool is specified in the pipeline by its name, its configuration and by the set of commands within the tool that will be executed within this pipeline. For instance, in the next example the pipeline is composed only by one tool, which only includes a command.
+Each tool is specified in the pipeline by its name, its configuration file name (without extension) and by the set of commands within the tool that will be executed within this pipeline. For instance, in the next example the pipeline is composed only by one tool, which only includes a command.
 
 ```javascript
 Pipeline "Github" "https://github.com/ngspipes/tools" {
-  tool "Trimmomatic" "Docker" {
+  tool "Trimmomatic" "DockerConfig" {
     command "trimmomatic" {
       argument "mode" "SE"
       argument "quality" "-phred33"
@@ -71,7 +71,7 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
    }
   }
 ```
-This tool configuration is "Docker", _i.e._, it must exist in the tool repository "https://github.com/ngspipes/tools", within the tool information "https://github.com/ngspipes/tools/tree/master/Trimmomatic" (notice that this repository structure is directory based, as explained in https://github.com/ngspipes/tools/wiki), a configuration file with a JSON object with the property `name` set as "Docker". In this case, this JSON file is https://github.com/ngspipes/tools/blob/master/Trimmomatic/DockerConfig.json.
+This tool configuration file name is "DockerConfig", _i.e._, it must exist in the tool repository "https://github.com/ngspipes/tools", within the tool information "https://github.com/ngspipes/tools/tree/master/Trimmomatic" (notice that this repository structure is directory based, as explained in https://github.com/ngspipes/tools/wiki), a configuration file named "DockerConfig", with JSON Format. This file must define a JSON object with the property `builder` set as "DockerConfig". In this case, this JSON file is https://github.com/ngspipes/tools/blob/master/Trimmomatic/DockerConfig.json.
 With this information together with the repository information, the environment for executing the Trimmomatic command is specified.
 
 ###  <a name="head13"></a>1.3. `command`
@@ -80,7 +80,7 @@ As mentioned before, there may exist a set of commands within the tool that shou
 
 ```javascript
 Pipeline "Github" "https://github.com/ngspipes/Repository" {
-  tool "Trimmomatic" "Docker" {
+  tool "Trimmomatic" "DockerConfig" {
     command "trimmomatic" {
       argument "mode" "SE"
       argument "quality" "-phred33"
@@ -97,7 +97,7 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
       argument "minlen length" "36"
     }
   }
-  tool "Velvet" "Docker" {
+  tool "Velvet" "DockerConfig" {
     command "velveth" {
       argument "output_directory" "velvetdir"
       argument "hash_length" "21"
@@ -131,18 +131,25 @@ represents that there may exist a list of arguments within this command as well 
 
 ###  <a name="head14"></a>1.4. `argument`
 
-TBD
+As defined in the previous example, the argument definition has the following syntax:
+
+``argument : 'argument' argumentName argumentValue ``;
+
+For instance, in the previous pipeline specification the `format_file` is an argument for the `velveth` tool, namely:
+```javascript
+argument "file_format" "-fastq"
+```
 
 ###  <a name="head15"></a>1.5. `chain`
 
- The primitive `chain` allows to set an argument of a command with the produced output of other command.
+ The `chain` primitive  allows to set an argument of a command with the produced output of other command.
 Sometimes the produced output is returned as files with names given internally by the command. Alternatively the output files name may be given explicitly as an argument to the command.
-In both situations, it is common that other commands use these output files for keep processing the pipeline. For instance,
+In both situations, it is common that other commands use these output files for continue processing the pipeline. For instance,
 consider the following example:
 
 ```javascript
 Pipeline "Github" "https://github.com/ngspipes/Repository" {
-  tool "Trimmomatic" "Docker" {
+  tool "Trimmomatic" "DockerConfig" {
     command "trimmomatic" {
       argument "mode" "SE"
       argument "quality" "-phred33"
@@ -159,7 +166,7 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
       argument "minlen length" "36"
     }
  }
-  tool "Velvet" "Docker" {
+  tool "Velvet" "DockerConfig" {
     command "velveth" {
       argument "output_directory" "velvetdir"
       argument "hash_length" "21"
@@ -171,7 +178,7 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
       argument "-cov_cutoff" "5"
     }
   }
-  tool "Blast" "Docker" {
+  tool "Blast" "DockerConfig" {
     command "makeblastdb" {
       argument "-dbtype" "prot"
       argument "-out" "allrefs"
@@ -191,7 +198,7 @@ As it can be seen in these example, in command `blastx`, the argument `query` re
 
 The primitive `chain` has a simplified version, which can be used when the output is from a the previous command in the pipeline specification. In this case, we only specify the name of the output file to chain with the given argument. As an example, we can see the argument `filename` of the `velveth` command chained with the output file, named as `outputFile`, of the  command `trimmomatic`. 
 
-A last version of the primitive `chain` is when the name of the tool can be omitted, but it is necessary to specify the name of the command, of the argument and of the output. This apply to cases where the chain occurs between to commands of the same tool.
+A last version of the primitive `chain` is when the name of the tool can be omitted, but it is necessary to specify the name of the command, of the argument and also the output. This apply to cases where the chain occurs between two commands of the same tool.
 
 Thus, the chain specification must follow the grammar:
 
