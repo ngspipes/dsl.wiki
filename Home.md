@@ -251,8 +251,8 @@ Thus, the chain specification must follow the grammar:
 ###<a name="head3"></a>3. Example
 
 ```javascript
-Pipeline "Github" "https://github.com/ngspipes/Repository" {
-  tool "Trimmomatic" "Docker" {
+Pipeline "Github" "https://github.com/ngspipes/tools" {
+  tool "Trimmomatic" "DockerConfig" {
     command "trimmomatic" {
       argument "mode" "SE"
       argument "quality" "-phred33"
@@ -269,7 +269,7 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
       argument "minlen length" "36"
     }
  }
-  tool "Velvet" "Docker" {
+  tool "Velvet" "DockerConfig" {
     command "velveth" {
       argument "output_directory" "velvetdir"
       argument "hash_length" "21"
@@ -281,7 +281,7 @@ Pipeline "Github" "https://github.com/ngspipes/Repository" {
       argument "-cov_cutoff" "5"
     }
   }
-  tool "Blast" "Docker" {
+  tool "Blast" "DockerConfig" {
     command "makeblastdb" {
       argument "-dbtype" "prot"
       argument "-out" "allrefs"
