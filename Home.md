@@ -20,9 +20,9 @@ The NGSPipes DSL is a domain specific language for describing pipelines. The syn
 
 3. [Full examples](#head3)
 
-3.1. [phylo] (#head31)
+3.1. [A pipeline used on epidemiological surveillance ] (#head31)
 
-3.2. [chipseq] (#head32)
+3.2. [A pipeline used on ChiP-Seq analysis ] (#head32)
       
 
 ###<a name="head1"></a>1. Primitives
@@ -254,7 +254,7 @@ Thus, the chain specification must follow the grammar:
 
 ###<a name="head3"></a>3. Examples
 
-###  <a name="head31"></a> 3.1. a pipeline used on epidemiological surveillance (#head31)
+###  <a name="head31"></a> 3.1. A pipeline used on epidemiological surveillance 
 
 
 
@@ -304,4 +304,4 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
   }
 }
 ```
-###  <a name="head32"></a> 3.2. a pipeline used on ChiP-Seq analysis (#head32)
+###  <a name="head32"></a> 3.2. A pipeline used on ChiP-Seq analysis 
