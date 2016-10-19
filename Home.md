@@ -18,8 +18,12 @@ The NGSPipes DSL is a domain specific language for describing pipelines. The syn
 
 2. [Grammar Syntax](#head2)
 
-3. [Full example](#head3)
+3. [Full examples](#head3)
+   
+    3.1. [phylo] a pipeline used on epidemiological surveillance (#head31)
 
+    3.2. [chipseq] a pipeline used on ChiP-Seq analysis (#head32)
+      
 
 ###<a name="head1"></a>1. Primitives
 
