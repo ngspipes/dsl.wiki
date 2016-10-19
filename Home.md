@@ -306,6 +306,7 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
 ```
 ###  <a name="head32"></a> 3.2. A pipeline used on ChiP-Seq analysis 
 
+```javascript
 Pipeline "Github" "https://github.com/ngspipes/tools" {
 	tool "Bowtie2" "DockerConfig" {
 		command "bowtie2-build" {
@@ -343,3 +344,4 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
 		}
 	}
 }
+```
