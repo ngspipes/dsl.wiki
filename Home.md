@@ -305,3 +305,41 @@ Pipeline "Github" "https://github.com/ngspipes/tools" {
 }
 ```
 ###  <a name="head32"></a> 3.2. A pipeline used on ChiP-Seq analysis 
+
+Pipeline "Github" "https://github.com/ngspipes/tools" {
+	tool "Bowtie2" "DockerConfig" {
+		command "bowtie2-build" {
+			argument "reference_in" "sequence.fasta"
+			argument "bt2_base" "sequence"
+		}
+	}
+	tool "Bowtie2" "DockerConfig" {
+		command "bowtie2" {
+			argument "-U" "SRR386886.fastq"
+			argument "-x" "sequence"
+			argument "--trim3" "1"
+			argument "-S" "eg2.sam"
+		}
+	}
+	tool "SAMTools" "DockerConfig" {
+		command "view" {
+			argument "-b" "-b"
+			argument "-o" "eg2.bam"
+			chain "input" "-S"
+		}
+	}
+	tool "SAMTools" "DockerConfig" {
+		command "sort" {
+			argument "-o" "eg2.sorted.bam"
+			chain "input" "-o"
+		}
+	}
+	tool "Picard" "DockerConfig" {
+		command "MarkDuplicates" {
+			chain "INPUT" "-o"
+			argument "OUTPUT" "marked_duplicates.bam"
+			argument "REMOVE_DUPLICATES" "true"
+			argument "METRICS_FILE" "metrics.txt"
+		}
+	}
+}
